@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Our Guests</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="display-body">
+  <header class="display-header" id="site-header">
+    <div class="hdr-zone hdr-center">
+      <img class="logo logo-him" src="/images/logo-him.jpg" alt="Hausdorff Research Institute for Mathematics" />
+      <img class="logo logo-bonn" src="/images/logo-bonn.png" alt="Universität Bonn" />
+    </div>
+  </header>
+
+  <main id="gallery" class="gallery" aria-live="polite"></main>
+
+  <div id="overlay" class="overlay" hidden>
+    <button id="overlay-close" class="overlay-close" aria-label="Close">&times;</button>
+    <div class="overlay-content">
+      <div class="overlay-image-col">
+        <img id="overlay-photo" src="" alt="" />
+      </div>
+
+      <div class="overlay-text-col">
+        <h2 id="overlay-name"></h2>
+        <p id="overlay-zeitraum" class="overlay-zeitraum"></p>
+        <p id="overlay-thema" class="overlay-thema"></p>
+        <p id="overlay-office" class="overlay-office" hidden>
+          <span class="overlay-office-label">You can contact me here:</span> <span id="overlay-office-value"></span>
+        </p>
+
+        <div class="overlay-panel">
+          <h3 class="overlay-panel-title">About Me</h3>
+          <p id="overlay-person-text"></p>
+        </div>
+
+        <div class="overlay-panel">
+          <h3 class="overlay-panel-title">My Area of Research</h3>
+          <p id="overlay-thema-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="submit-qr" class="submit-qr">
+    <div id="wifi-qr" class="qr-step" hidden>
+      <img id="wifi-qr-img" alt="QR code to join the guest WiFi" />
+      <p><strong>1.</strong> Join the<br />guest WiFi</p>
+    </div>
+    <div class="qr-step">
+      <img src="/api/qrcode.svg" alt="QR code to submit your guest profile" />
+      <p id="submit-qr-label">Scan to submit<br />your profile</p>
+    </div>
+  </div>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/display.js"></script>
+</body>
+</html>

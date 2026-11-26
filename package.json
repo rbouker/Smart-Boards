@@ -1,0 +1,27 @@
+{
+  "name": "smart-boards",
+  "version": "1.0.0",
+  "description": "Guest gallery for the Smart Boards in the building",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "hash-password": "node server/hash-password.js",
+    "install-service": "node deploy/install-service.js",
+    "uninstall-service": "node deploy/uninstall-service.js"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.0",
+    "express-session": "^1.18.0",
+    "multer": "^2.2.0",
+    "node-windows": "^1.0.0-beta.8",
+    "nodemailer": "^10.0.10",
+    "qrcode": "^1.5.4"
+  }
+}

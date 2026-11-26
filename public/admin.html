@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Guests</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="display-header" id="site-header">
+    <div class="hdr-zone hdr-center">
+      <img class="logo logo-him" src="/images/logo-him.jpg" alt="Hausdorff Research Institute for Mathematics" />
+      <img class="logo logo-bonn" src="/images/logo-bonn.png" alt="Universität Bonn" />
+    </div>
+  </header>
+
+  <div id="login-view" class="admin-login" hidden>
+    <form id="login-form" class="admin-card">
+      <h1>Sign In</h1>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password" required />
+      <p id="login-error" class="form-error" hidden></p>
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <div id="admin-view" class="admin-main" hidden>
+    <header class="admin-header">
+      <h1>Manage Guests</h1>
+      <a class="link-button" href="#header-settings">Header</a>
+      <a class="link-button" href="/api/backup.zip" title="Zip with the database, all photos and logos">Download backup</a>
+      <a class="link-button" href="/" target="_blank" rel="noopener">Open Display</a>
+      <button id="logout-btn" class="secondary-button">Sign Out</button>
+    </header>
+
+    <section class="admin-card">
+      <h2 id="form-title">Add New Guest</h2>
+      <form id="guest-form">
+        <input type="hidden" id="guest-id" value="" />
+
+        <label for="field-name">Name *</label>
+        <input id="field-name" name="name" type="text" required />
+
+        <label for="field-start-date">Start Date *</label>
+        <input id="field-start-date" name="start_date" type="date" required />
+
+        <label for="field-end-date">End Date *</label>
+        <input id="field-end-date" name="end_date" type="date" required />
+        <p class="field-hint">The guest is removed from the boards automatically the day after this date.</p>
+
+        <label for="field-office-number">Office Number</label>
+        <input id="field-office-number" name="office_number" type="text" placeholder="e.g. 1.007" />
+
+        <label for="field-email">Email</label>
+        <input id="field-email" name="email" type="email" placeholder="e.g. guest@example.org" />
+        <p class="field-hint">Office Number and Email are shown together in the detail view under "You can contact me here:".</p>
+
+        <label for="field-thema">Area of Research (short)</label>
+        <input id="field-thema" name="thema" type="text" placeholder="Shown on the tile, e.g. Algebraic Geometry" />
+
+        <label for="field-ueber-person">About Me</label>
+        <textarea id="field-ueber-person" name="ueber_person" rows="4"></textarea>
+
+        <label for="field-ueber-thema">My Area of Research</label>
+        <textarea id="field-ueber-thema" name="ueber_thema" rows="4"></textarea>
+
+        <label for="field-sort-order">Order</label>
+        <input id="field-sort-order" name="sort_order" type="number" value="0" />
+
+        <label for="field-photo">Photo <span id="photo-required-hint">*</span></label>
+        <input id="field-photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" />
+        <img id="photo-preview" class="photo-preview" hidden alt="Current photo" />
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Add</button>
+          <button type="button" id="cancel-edit-btn" class="secondary-button" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card" id="pending-section" hidden>
+      <h2>Pending Submissions (<span id="pending-count">0</span>)</h2>
+      <p class="field-hint">Submitted by guests themselves at /submit. Not visible on the boards until approved.</p>
+      <div id="pending-list" class="guest-list"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2>Current Guests (<span id="guest-count">0</span>)</h2>
+      <div id="guest-list" class="guest-list"></div>
+    </section>
+
+    <section class="admin-card" id="header-settings">
+      <h2>Header (logos &amp; headline)</h2>
+      <p class="field-hint">
+        Shown at the top of the display boards and the guest form. <strong>Position</strong> is left, center or right;
+        <strong>Order</strong> sorts items inside that area (smaller number = further left). The preview updates as you type.
+        Large logos leave less room for guest tiles.
+      </p>
+
+      <div class="hdr-preview-wrap"><header class="display-header" id="hdr-preview"></header></div>
+
+      <h3 class="hdr-subtitle">Headline</h3>
+      <div class="hdr-row">
+        <label class="hdr-field hdr-grow">Text <input id="hdr-title-text" type="text" maxlength="120" placeholder="e.g. Our Guests (empty = no headline)" /></label>
+        <label class="hdr-field">Size (px) <input id="hdr-title-size" type="number" min="12" max="96" /></label>
+        <label class="hdr-field">Position
+          <select id="hdr-title-zone"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+        </label>
+        <label class="hdr-field">Order <input id="hdr-title-order" type="number" min="-99" max="99" /></label>
+      </div>
+
+      <h3 class="hdr-subtitle">Logos</h3>
+      <div id="hdr-logo-list"></div>
+      <label class="hdr-field hdr-add">Add a logo (PNG, JPG, WEBP or GIF, max. 4 MB)
+        <input id="hdr-add-logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+      </label>
+
+      <p id="hdr-message" class="form-error" hidden></p>
+      <div class="form-actions">
+        <button type="button" id="hdr-save">Save header</button>
+        <button type="button" id="hdr-reset" class="secondary-button">Reset to default</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-header.js"></script>
+</body>
+</html>

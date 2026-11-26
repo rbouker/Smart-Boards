@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submit Your Guest Profile</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="display-header" id="site-header">
+    <div class="hdr-zone hdr-center">
+      <img class="logo logo-him" src="/images/logo-him.jpg" alt="Hausdorff Research Institute for Mathematics" />
+      <img class="logo logo-bonn" src="/images/logo-bonn.png" alt="Universität Bonn" />
+    </div>
+  </header>
+
+  <div class="admin-main">
+    <section class="admin-card">
+      <h1>Submit Your Guest Profile</h1>
+      <p id="submit-intro">
+        Welcome to the Hausdorff Center for Mathematics! Please fill in your details below.
+        After you submit, your profile will be reviewed by our team and will then appear on the
+        Smart Boards in the building.
+      </p>
+
+      <form id="submit-form" enctype="multipart/form-data">
+        <label for="field-name">Name *</label>
+        <input id="field-name" name="name" type="text" required />
+
+        <label for="field-start-date">Start Date *</label>
+        <input id="field-start-date" name="start_date" type="date" required />
+
+        <label for="field-end-date">End Date *</label>
+        <input id="field-end-date" name="end_date" type="date" required />
+
+        <label for="field-office-number">Office Number (if known)</label>
+        <input id="field-office-number" name="office_number" type="text" placeholder="e.g. 1.007" />
+
+        <label for="field-email">Email</label>
+        <input id="field-email" name="email" type="email" placeholder="e.g. guest@example.org" />
+
+        <label for="field-thema">Area of Research (short)</label>
+        <input id="field-thema" name="thema" type="text" placeholder="e.g. Algebraic Geometry" />
+
+        <label for="field-ueber-person">About Me</label>
+        <textarea id="field-ueber-person" name="ueber_person" rows="4" placeholder="A few sentences about yourself."></textarea>
+
+        <label for="field-ueber-thema">My Area of Research</label>
+        <textarea id="field-ueber-thema" name="ueber_thema" rows="4" placeholder="A few sentences about your research."></textarea>
+
+        <label for="field-photo">Photo *</label>
+        <input id="field-photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required />
+
+        <!-- Honeypot field, hidden from real visitors, left empty by humans -->
+        <div style="position: absolute; left: -9999px" aria-hidden="true">
+          <label for="field-website">Website</label>
+          <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Submit</button>
+        </div>
+      </form>
+
+      <!-- outside the form on purpose: the form is hidden after a successful submit -->
+      <p id="form-success" class="form-success" hidden></p>
+    </section>
+  </div>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/submit.js"></script>
+</body>
+</html>

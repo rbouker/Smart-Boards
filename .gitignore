@@ -1,0 +1,20 @@
+node_modules/
+.env
+server/data.sqlite
+server/data.sqlite-wal
+server/data.sqlite-shm
+server/uploads/*
+!server/uploads/.gitkeep
+server/daemon/
+server/logos/
+
+# Logs
+*.log
+
+# Local editor / assistant settings
+.claude/
+.vscode/
+
+# Logo files are not part of the repository
+public/images/logo-*.png
+public/images/logo-*.jpg
